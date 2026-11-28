@@ -462,7 +462,11 @@ def plot_prediction_errors(reader: SimulationReader,
             rtol=0.0, atol=coordinate_tolerance,
         )
     ):
-        raise ValueError("Prediction coordinates do not match.")
+        raise ValueError(
+            "Prediction coordinates do not match the original "
+            "CFD node ordering."             
+        )
+    
 
     mesh: LogicalMesh = build_logical_mesh(coordinates)
 

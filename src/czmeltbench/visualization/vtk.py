@@ -186,7 +186,7 @@ def export_case_vtu(reader: SimulationReader,
 
     destination: Path = Path(output_path)
 
-    if destination.suffix.lower() != "vtu":
+    if destination.suffix.lower() != ".vtu":
         raise ValueError("Output file must have a .vtu extension.")
 
     pos, _, y = reader.load_arrays(case_id)
